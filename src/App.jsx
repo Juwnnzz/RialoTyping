@@ -1,10 +1,12 @@
+import bgPattern from "./assets/bg-pattern.png";
+import rialoLogo from "./assets/rialo-logo.png";
 import { useState, useEffect } from "react";
 
 function Overlay({ children, onClose, blockInnerClicks = false }) {
   return (
     <div className="fixed inset-0 z-20" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40 backdrop-blur-md" />
-      {/* Jika blockInnerClicks = true, klik pada konten TIDAK menutup overlay */}
+      {/* overlay */}
       <div
         className="absolute inset-0 flex items-center justify-center p-4"
         onClick={blockInnerClicks ? (e) => e.stopPropagation() : undefined}
@@ -166,7 +168,7 @@ const [words, setWords] = useState(getRandomWords());
   }
 function playAgain() {
   resetGame();
-  setWords(getRandomWords()); // ⬅️ ini tambahan untuk acak kata baru
+  setWords(getRandomWords()); 
   setState("running");
   setTimeout(() => document.getElementById("typing-area")?.focus(), 0);
 }
@@ -241,7 +243,7 @@ function playAgain() {
     <div className="min-h-screen w-full text-white" style={{ fontFamily: "Space Grotesk, ui-sans-serif" }}>
       <div
         className="fixed inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: "url(${bgPattern})", backgroundColor: "#151515" }}
+        style={{ backgroundImage: `url(${bgPattern})`, backgroundColor: "#151515" }}
       />
       <div className="fixed inset-0 -z-10 bg-black/60" />
 
@@ -249,7 +251,7 @@ function playAgain() {
         <div className="px-10 h-20 flex items-center justify-between">
           <div className="flex items-center gap-5">
             <img
-              src="rialo-Logo"
+              src={rialoLogo}
               alt="RIALO"
               className="h-9 w-auto md:h-10 drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]"
             />
