@@ -255,7 +255,7 @@ function playAgain() {
               alt="RIALO"
               className="h-9 w-auto md:h-10 drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]"
             />
-            <div className="flex items-end gap-0 text-lg md:text-xl tracking-wide font-bold pb-1">
+            <div className="flex items-end gap-6 text-lg md:text-xl tracking-wide font-bold pb-1">
               <button
                 onClick={() => { setShowLeaderboard(false); setState("idle"); }}
                 className="bg-transparent border-0 appearance-none focus:outline-none text-white/85 hover:text-white hover:underline underline-offset-8 transition-all duration-300"
